@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103b30">
+<meta name="description" content="倾斜手机，带钢珠绕过黑洞，滚进绿色终点。来试试 12 关木质滚珠迷宫。也支持拖动和方向键。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://307732146z-cloud.github.io/xiangqi/marble-maze/">
+<meta property="og:url" content="https://307732146z-cloud.github.io/xiangqi/marble-maze/">
+<meta name="twitter:creator" content="@Super7268">
+<meta name="twitter:image:alt" content="滚珠迷宫，倾斜手机把钢珠送进绿色终点">
+<meta property="og:image:alt" content="滚珠迷宫，倾斜手机把钢珠送进绿色终点">
+<meta property="og:title" content="滚珠迷宫 · Marble Maze">
+<meta property="og:description" content="不用下载，轻轻倾斜手机，你能一次都不掉洞就过关吗？">
+<meta property="og:image" content="https://307732146z-cloud.github.io/xiangqi/marble-maze/art/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="滚珠迷宫 · Marble Maze">
+<meta name="twitter:description" content="倾斜手机，避开黑洞，把钢珠送进绿圈。你能过几关？">
+<meta name="twitter:image" content="https://307732146z-cloud.github.io/xiangqi/marble-maze/art/share.jpg">
+<link rel="icon" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="preload" href="art/title.woff?v=3" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="art/board-2.webp" as="image">
+<link rel="preload" href="art/sphere.webp" as="image">
+<title>滚珠迷宫 · Marble Maze</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="levels.js" defer></script>
+<script src="physics.js?v=3" defer></script>
+<script src="sensors.js?v=3" defer></script>
+<script src="marble.js?v=3" defer></script>
+<script src="progress.js?v=5" defer></script>
+<script src="game.js?v=4" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2 1.8-1.8M12 9v4.5l2.8 1.6"/></symbol>
+<symbol id="hole" viewBox="0 0 24 24"><circle cx="12" cy="7.9" r="5"/><path d="M5.5 13.9c-2 .7-3.3 1.7-3.3 3C2.2 19.2 6.6 21 12 21s9.8-1.8 9.8-4.1c0-1.3-1.3-2.3-3.3-3M8 17a12.8 12.8 0 0 0 8 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.5c0-2.1 2.1-3.2 3.9-2.1l12 7.5c1.6.9 1.6 3.3 0 4.2l-12 7.5C7.1 22.7 5 21.6 5 19.5z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M3.7 9a8.8 8.8 0 1 1 1 8M3 3.5V10h6.5"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 8.5h4l5.4-4.6c.5-.4 1.1-.2 1.1.5v15.2c0 .6-.6.9-1.1.5L7 15.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM16.8 8.5a5 5 0 0 1 0 7M19.6 5.7a9 9 0 0 1 0 12.6"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 8.5h4l5.4-4.6c.5-.4 1.1-.2 1.1.5v15.2c0 .6-.6.9-1.1.5L7 15.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM17 9.5l5 5m0-5-5 5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m9.3 4.1.6-2.1h4.2l.6 2.1L17 5.4l2.2-.5 2.1 3.6-1.6 1.7v3.6l1.6 1.7-2.1 3.6-2.2-.5-2.3 1.3-.6 2.1H9.9l-.6-2.1L7 18.6l-2.2.5-2.1-3.6 1.6-1.7v-3.6L2.7 8.5l2.1-3.6 2.2.5z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><g transform="rotate(23 12 12)"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 9C2 7 2 4 4 2m17 13c1 2 1 5-1 7"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7.8 13V4a1.7 1.7 0 1 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v4-2a1.7 1.7 0 0 1 3.4 0v2a1.7 1.7 0 0 1 3.4 0v4a7 7 0 0 1-7 7h-2.2c-2.9 0-4.8-2-6-4L3 13c-1.2-2 1-3.7 2.5-2.2L7.8 13"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.6" y="5" width="20.8" height="14" rx="2.2"/><path d="M5.8 9h.1m4 0h.1m4 0h.1m4 0h.1M5.8 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-2 8-6 8s-6-3-6-8zM6 5H2v1c0 3 1.7 5 5 5m11-6h4v1c0 3-1.7 5-5 5m-5 4v5m-4 1h8"/></symbol>
+</defs></svg>
+<div class="felt"></div>
+<div class="decor"><i></i><i></i><i></i></div>
+<main id="game">
+<header><div class="identity"><div class="crest"><i></i><b></b><i></i></div><h1>滚珠迷宫</h1><div class="sub">MARBLE MAZE</div></div>
+<a class="signature" id="author" href="https://x.com/Super7268" target="_top" rel="external noreferrer" aria-label="在 X 上关注 @Super7268" title="前往 𝕏 主页关注 @Super7268"><span><b aria-hidden="true">𝕏</b> Super7268</span></a>
+</header>
+<section class="stats" aria-label="本局数据">
+<div><span><svg><use href="#flag"/></svg>关卡</span><strong id="level">01 <small>/ 12</small></strong></div>
+<div><span><svg><use href="#watch"/></svg>用时</span><strong id="time">00:00</strong></div>
+<div><span><svg><use href="#hole"/></svg>掉落</span><strong id="falls">0</strong></div>
+</section>
+<div class="position"><section id="board" aria-label="木质迷宫，避开黑洞，把钢珠滚进绿圈">
+<img id="wood" src="art/board-2.webp" alt="第 1 关迷宫" draggable="false" fetchpriority="high">
+<div id="goal"></div><div id="ball"></div><div id="stick" hidden><i></i></div><div id="fx"></div>
+<button id="load" hidden disabled>加载中…</button>
+</section></div>
+<section class="actions"><div class="row">
+<button id="start" class="gold"><svg><use href="#play"/></svg><span>开始游戏</span></button>
+<button id="reset" hidden aria-label="重新开始"><svg><use href="#retry"/></svg><span>重来</span></button>
+<button id="calibrate" hidden aria-label="重新校准"><svg><use href="#center"/></svg><span>校准</span></button>
+</div><div id="hint" role="status"><svg><use href="#keyboard"/></svg><span>拖动或用方向键，避开黑洞，滚进绿圈</span></div>
+<div id="profileHelp" hidden role="status">
+<button id="copyProfile" type="button">没打开 𝕏？复制主页链接</button>
+<input id="profileURL" hidden readonly aria-label="长按复制 X 主页链接">
+</div></section>
+<nav>
+<button id="levels" aria-label="关卡进度" title="关卡进度"><svg><use href="#grid"/></svg><span>关卡</span></button>
+<button id="sound" aria-label="音效" title="音效"><svg><use href="#audio"/></svg><span>音效</span></button>
+<button id="settings" aria-label="设置" title="设置"><svg><use href="#gear"/></svg><span>设置</span></button>
+</nav>
+</main>
+<dialog id="panel" aria-labelledby="caption">
+<button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<svg class="badge"><use href="#grid"/></svg><h2 id="caption">关卡进度</h2>
+<section id="pick" hidden>
+<div class="completion"><span id="progress"></span><div class="meter"><i id="filled"></i></div></div>
+<div id="tiles"></div>
+<p id="rule"></p>
+<div class="profile"><span id="saveStatus" role="status"></span><button id="manage"><svg><use href="#person"/></svg>管理存档</button></div>
+</section>
+<section id="saves" hidden>
+<div id="players" aria-label="本机玩家"></div>
+<button id="addPlayer">＋ 新建玩家</button>
+<div class="transfer"><h3>换设备继续玩</h3>
+<p id="transferTip"></p>
+<button id="export">复制存档码</button>
+<input id="manualKey" readonly hidden aria-label="当前玩家的存档码">
+<form id="importForm">
+<input id="code" placeholder="粘贴其他设备的存档码" aria-label="存档码" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button id="import" type="submit">恢复</button>
+</form><div id="saveMessage" role="status"></div></div>
+<button id="back" class="gold">返回关卡</button>
+</section>
+<section id="setup" hidden>
+<label>操作方式</label>
+<div class="switch"><button id="byTilt"><svg><use href="#phone"/></svg>倾斜手机</button><button id="byHand"><svg><use href="#hand"/></svg>拖动</button></div>
+<label for="gain">灵敏度<output id="amount">100%</output></label><input type="range" id="gain" min="50" max="150" step="5" value="100">
+<p id="tips"></p><button id="confirm" class="gold">完成</button>
+</section>
+<section id="paused" hidden>
+<p id="pauseInfo"></p><button class="gold" id="resume"><svg><use href="#play"/></svg>继续游戏</button>
+<div class="pair"><button id="again"><svg><use href="#retry"/></svg>重新开始</button><button id="choose"><svg><use href="#grid"/></svg>关卡</button></div>
+</section>
+<section id="won" hidden><p id="result"></p><div id="best"></div><p id="unlockInfo" role="status"></p>
+<button id="next" class="gold">下一关</button><div class="pair"><button id="replay">再玩一次</button><button id="share">分享成绩</button></div>
+<textarea id="shareText" aria-label="复制成绩" readonly hidden></textarea></section>
+<div id="copied" role="status" hidden>已复制成绩和链接</div>
+</dialog>
+<div id="notice" hidden role="status"></div>
+</body></html>
